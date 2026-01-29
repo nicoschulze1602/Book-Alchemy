@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} - Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .detail-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        .detail-image img {
+            width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .detail-info {
+            flex: 1;
+        }
+
+        .detail-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-top: 15px;
+            display: block;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .rating-large {
+            font-size: 1.5rem;
+            color: #f1c40f;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .detail-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back-link">← Back to Library</a>
+
+    <div class="form-card" style="margin-top: 20px;">
+        <div class="detail-container">
+            <div class="detail-image">
+                <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-L.jpg" 
+                     alt="{{ book.title }}"
+                     onerror="this.src='https://via.placeholder.com/300x450?text=No+Cover'">
+            </div>
+
+            <div class="detail-info">
+                <h1>{{ book.title }}</h1>
+                
+                <span class="info-label">Author</span>
+                <p class="info-value">{{ book.author.name }}</p>
+
+                <div class="rating-large">
+                    {% for i in range(book.rating) %}⭐{% endfor %}
+                    <span style="color: #ccc; font-size: 1rem;">({{ book.rating }}/10)</span>
+                </div>
+
+                <span class="info-label">ISBN-13</span>
+                <p class="info-value">{{ book.isbn }}</p>
+
+                <span class="info-label">Publication Year</span>
+                <p class="info-value">{{ book.publication_year or 'Unknown' }}</p>
+
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
+
+                <form action="/book/{{ book.id }}/delete" method="POST" onsubmit="return confirm('Really delete this book?');">
+                    <button type="submit" class="btn" style="background-color: var(--danger); width: auto;">
+                        🗑️ Delete Book
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
