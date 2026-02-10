@@ -1,20 +1,54 @@
-# 📚 Digital Library Management System
+# 📚 Book Alchemy – Digital Library Management System
 
-A modern Flask-based web application to manage a personal collection of books and authors.
+Book Alchemy is a Flask-based web application for managing books and authors.
+The project focuses on **backend fundamentals**, relational data modeling and clean CRUD operations.
 
-## Features
-- **Full CRUD**: Add, view, and delete books and authors.
-- **Advanced Deletion**: Uses SQLAlchemy cascade logic to manage author-book relationships.
-- **Search & Sort**: Filter by title/ISBN and sort by various criteria.
-- **Modern UI**: Responsive card-based design with CSS animations.
-- **Rating System**: 1-10 star rating integration.
+---
 
-## Installation & Setup
-1. Clone the repository.
-2. Install dependencies: `pip install flask flask-sqlalchemy`.
-3. Initialize the database with sample data:
-   ```bash
-   python3 seed.py
-4. Start the server:
-   ```bash
-   python3 app.py
+## 🚀 Features
+
+### 🗄️ Backend & Data Modeling
+- Full CRUD operations for books and authors
+- Relational data modeling using SQLAlchemy
+- Cascade delete logic to maintain data integrity between authors and books
+
+### 🔍 Querying & Filtering
+- Search books by title or ISBN
+- Sort books by different criteria
+
+### ⭐ Additional Functionality
+- Rating system (1–10 stars) for books
+
+### 🎨 UI (Secondary Focus)
+- Responsive card-based layout
+- Basic CSS animations for improved UX
+
+---
+
+## 🧱 Tech Stack
+
+- **Python**
+- **Flask**
+- **SQLAlchemy**
+- **SQLite** (local development)
+- HTML & CSS
+
+---
+
+## 🏗️ Architecture & Structure
+
+- Flask routes handle HTTP requests
+- SQLAlchemy models represent domain entities
+- Clear separation between application logic and persistence
+- Emphasis on maintainable CRUD logic and database relations
+
+---
+
+## ⚙️ Local Setup
+
+```bash
+git clone https://github.com/your-username/book-alchemy.git
+cd book-alchemy
+pip install flask flask-sqlalchemy
+python seed.py
+python app.py
